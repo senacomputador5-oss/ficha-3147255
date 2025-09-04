@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+
+            
+            <form action="{% url 'crear_tareas' %}" method="POST" class="card card-body">
+                <h1 class="text-center mb-3">crear tareas</h1>
+
+                {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                {% csrf_token %}
+                {{ form }}
+
+                <button type="submit" class="btn btn-primary mt-3">
+                    Guardar
+                </button>
+            </form>
+
+        </div>
+    </div>
+</main>
+{% endblock %}
